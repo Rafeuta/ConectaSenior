@@ -64,6 +64,7 @@ export default function App() {
 
   return (
     <>
+      <div className={highContrast ? "app-shell high-contrast" : "app-shell"}>
       {/* Header */}
       <header
         className="header"
@@ -254,6 +255,9 @@ export default function App() {
               Principais serviços digitais que os idosos necessitam de aprender a
               utilizar
             </p>
+            <button className="btn btn-accessibility" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)}>
+              {highContrast ? "Desativar alto contraste" : "Ativar alto contraste"}
+            </button>
           </div>
           <div className="services-grid">
             {[
@@ -432,6 +436,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      </div>
     </>
   );
 }
