@@ -778,3 +778,77 @@ body {
         justify-content: center;
     }
 }
+
+
+/* ===== Melhorias de acessibilidade e tutoriais ===== */
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+.btn { min-height: 48px; }
+.tutorial-button { margin-top: 22px; justify-content: center; width: 100%; }
+.service-card { display: flex; flex-direction: column; align-items: center; }
+.service-card p { flex: 1; }
+.btn-accessibility {
+  background: #fff;
+  color: #17345f;
+  border: 2px solid #17345f;
+}
+.btn-accessibility:hover { background: #eaf1ff; }
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, .72);
+  overflow-y: auto;
+}
+.tutorial-modal {
+  position: relative;
+  width: min(100%, 680px);
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  padding: clamp(24px, 5vw, 42px);
+  background: #fff;
+  color: #1e293b;
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.28);
+}
+.tutorial-modal h2 { margin: 10px 42px 10px 0; color: #0f172a; font-size: clamp(1.7rem, 4vw, 2.2rem); }
+.tutorial-intro { color: #475569; font-size: 1.08rem; margin-bottom: 22px; }
+.tutorial-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f7;
+  color: #0f172a;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+.tutorial-steps { list-style: none; display: grid; gap: 14px; margin: 20px 0 24px; }
+.tutorial-steps li { display: flex; align-items: flex-start; gap: 14px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; line-height: 1.55; }
+.step-number { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #1d4ed8; color: white; font-weight: 800; }
+.tutorial-safety { padding: 16px 18px; border-left: 5px solid #d97706; border-radius: 8px; background: #fff7e6; color: #713f12; }
+.tutorial-safety p { margin-top: 6px; line-height: 1.55; }
+.tutorial-done { margin-top: 22px; width: 100%; justify-content: center; }
+.high-contrast { --primary: #003bb3; --primary-dark: #002b80; --text: #000; --text-light: #222; --bg: #fff; --bg-alt: #f1f1f1; --border: #333; }
+.high-contrast .section-tag, .high-contrast .hero-badge { background: #fff; color: #003bb3; border: 2px solid currentColor; }
+.high-contrast .service-card, .high-contrast .info-card, .high-contrast .team-card, .high-contrast .timeline-content { border: 2px solid #111; }
+.high-contrast .nav-links a, .high-contrast p, .high-contrast li { color: #111; }
+@media (max-width: 600px) {
+  .tutorial-overlay { padding: 10px; align-items: start; }
+  .tutorial-modal { margin: 10px 0; padding: 24px 18px; max-height: calc(100vh - 40px); }
+  .tutorial-steps li { padding: 12px; gap: 10px; }
+  .hero-buttons { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

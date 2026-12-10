@@ -3,6 +3,17 @@ import { useState, useEffect, useRef } from "react";
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerShadow, setHeaderShadow] = useState(false);
+  const [activeTutorial, setActiveTutorial] = useState<string | null>(null);
+  const [highContrast, setHighContrast] = useState(false);
+
+  const tutorials: Record<string, { intro: string; steps: string[]; safety: string }> = {
+    "SNS 24": { intro: "Aprenda a encontrar os serviços digitais do SNS 24.", steps: ["Abra o navegador e escreva sns24.gov.pt na barra de endereços.", "Confirme que está no site oficial antes de continuar.", "Escolha o serviço pretendido e leia as indicações apresentadas.", "Se for necessário iniciar sessão, peça ajuda a alguém de confiança. Nunca partilhe palavras-passe ou códigos."], safety: "Em caso de dúvida sobre saúde, use os contactos oficiais do SNS 24. Este guia não substitui aconselhamento clínico." },
+    "Portal das Finanças": { intro: "Veja como entrar no Portal das Finanças em segurança.", steps: ["Escreva portaldasfinancas.gov.pt no navegador.", "Confirme o endereço do site antes de introduzir dados.", "Escolha a opção de autenticação disponibilizada pelo portal.", "Procure o assunto pretendido no menu ou na pesquisa.", "Antes de submeter qualquer declaração ou pagamento, reveja os dados."], safety: "Nunca envie a sua palavra-passe ou códigos de autenticação por email, telefone ou mensagem." },
+    "Videochamadas": { intro: "Faça uma chamada de vídeo com familiares ou amigos.", steps: ["Peça à pessoa com quem quer falar para combinar a aplicação a utilizar.", "Abra a aplicação, por exemplo WhatsApp ou Zoom.", "Escolha o contacto ou convite recebido de uma pessoa conhecida.", "Toque no símbolo da câmara para iniciar a videochamada.", "Para terminar, toque no botão vermelho de desligar."], safety: "Aceite chamadas e convites apenas de pessoas que reconhece. Não partilhe códigos recebidos por SMS." },
+    "Homebanking": { intro: "Consulte a sua conta através da aplicação oficial do banco.", steps: ["Instale ou abra a aplicação oficial do seu banco.", "Confirme o nome da aplicação e do banco.", "Entre usando o método de autenticação habitual do banco.", "Para consultar movimentos, procure ‘Contas’ ou ‘Movimentos’.", "Antes de qualquer transferência, confirme cuidadosamente o destinatário e o valor."], safety: "Nunca partilhe PIN, palavra-passe ou códigos de confirmação. O banco não lhe pedirá esses dados por telefone." },
+    "Email": { intro: "Aprenda a ler e enviar mensagens de correio eletrónico.", steps: ["Abra a aplicação de email ou o site do seu fornecedor.", "Entre na sua conta com os seus dados pessoais, sem os mostrar a terceiros.", "Toque em ‘Escrever’ ou ‘Nova mensagem’.", "Introduza o endereço do destinatário e escreva o assunto e a mensagem.", "Releia tudo e toque em ‘Enviar’. Para ler mensagens, abra a pasta ‘Recebidos’."], safety: "Desconfie de mensagens inesperadas que peçam dinheiro, dados pessoais ou que abra ligações urgentes." },
+    "Compras Online": { intro: "Faça compras na internet com atenção e segurança.", steps: ["Escolha uma loja conhecida e escreva o endereço oficial no navegador.", "Pesquise o produto e confirme descrição, preço e portes.", "Veja as condições de entrega, devolução e contacto da loja.", "No carrinho, confirme os artigos e o valor total.", "Só avance para o pagamento se reconhecer a loja e confiar no processo."], safety: "Desconfie de preços demasiado baixos. Nunca faça pagamentos por pressão ou através de ligações enviadas por desconhecidos." }
+  };
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
@@ -53,6 +64,7 @@ export default function App() {
 
   return (
     <>
+      <div className={highContrast ? "app-shell high-contrast" : "app-shell"}>
       {/* Header */}
       <header
         className="header"
@@ -243,58 +255,51 @@ export default function App() {
               Principais serviços digitais que os idosos necessitam de aprender a
               utilizar
             </p>
+            <button className="btn btn-accessibility" aria-pressed={highContrast} onClick={() => setHighContrast(!highContrast)}>
+              {highContrast ? "Desativar alto contraste" : "Ativar alto contraste"}
+            </button>
           </div>
           <div className="services-grid">
-            <div className="service-card">
-              <div className="service-icon">🏥</div>
-              <h3>SNS 24</h3>
-              <p>
-                Acesso à linha de saúde, marcação de consultas e consulta do
-                histórico médico online.
-              </p>
-            </div>
-            <div className="service-card">
-              <div className="service-icon">💰</div>
-              <h3>Portal das Finanças</h3>
-              <p>
-                Consulta de IRS, pagamento de impostos e emissão de recibos
-                verdes.
-              </p>
-            </div>
-            <div className="service-card">
-              <div className="service-icon">📹</div>
-              <h3>Videochamadas</h3>
-              <p>
-                Utilização de aplicações como Zoom, Skype ou WhatsApp Video para
-                contacto com família.
-              </p>
-            </div>
-            <div className="service-card">
-              <div className="service-icon">🏦</div>
-              <h3>Homebanking</h3>
-              <p>
-                Consultar saldo, fazer transferências e pagar serviços através da
-                aplicação do banco.
-              </p>
-            </div>
-            <div className="service-card">
-              <div className="service-icon">📧</div>
-              <h3>Email</h3>
-              <p>
-                Criar e utilizar uma conta de email para comunicações oficiais e
-                pessoais.
-              </p>
-            </div>
-            <div className="service-card">
-              <div className="service-icon">🛒</div>
-              <h3>Compras Online</h3>
-              <p>
-                Fazer encomendas de supermercado e outros produtos pela internet.
-              </p>
-            </div>
+            {[
+              { name: "SNS 24", icon: "🏥", description: "Acesso à linha de saúde, marcação de consultas e consulta do histórico médico online." },
+              { name: "Portal das Finanças", icon: "💰", description: "Consulta de IRS, pagamento de impostos e serviços fiscais online." },
+              { name: "Videochamadas", icon: "📹", description: "Utilização de aplicações como Zoom ou WhatsApp para falar com a família." },
+              { name: "Homebanking", icon: "🏦", description: "Consultar saldo e movimentos através da aplicação oficial do banco." },
+              { name: "Email", icon: "📧", description: "Criar e utilizar uma conta de email para comunicações pessoais e oficiais." },
+              { name: "Compras Online", icon: "🛒", description: "Encomendar produtos pela internet com atenção à segurança." }
+            ].map((service) => (
+              <article className="service-card" key={service.name}>
+                <div className="service-icon" aria-hidden="true">{service.icon}</div>
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+                <button className="btn btn-primary tutorial-button" onClick={() => setActiveTutorial(service.name)}>
+                  Ver passo a passo <span aria-hidden="true">→</span>
+                </button>
+              </article>
+            ))}
           </div>
         </div>
       </section>
+
+      {activeTutorial && (
+        <div className="tutorial-overlay" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setActiveTutorial(null);
+        }}>
+          <section className="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+            <button className="tutorial-close" aria-label="Fechar tutorial" onClick={() => setActiveTutorial(null)}>×</button>
+            <span className="section-tag">Guia passo a passo</span>
+            <h2 id="tutorial-title">{activeTutorial}</h2>
+            <p className="tutorial-intro">{tutorials[activeTutorial].intro}</p>
+            <ol className="tutorial-steps">
+              {tutorials[activeTutorial].steps.map((step, index) => (
+                <li key={index}><span className="step-number">{index + 1}</span><span>{step}</span></li>
+              ))}
+            </ol>
+            <aside className="tutorial-safety"><strong>🔒 Dica de segurança</strong><p>{tutorials[activeTutorial].safety}</p></aside>
+            <button className="btn btn-primary tutorial-done" onClick={() => setActiveTutorial(null)}>Já percebi, obrigado</button>
+          </section>
+        </div>
+      )}
 
       {/* Cronograma */}
       <section id="cronograma" className="section section-alt">
@@ -431,6 +436,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      </div>
     </>
   );
 }
